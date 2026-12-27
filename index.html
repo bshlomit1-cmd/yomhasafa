@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 <title>עברית בכל החושים · יום העברית תשפ״ז</title>
 <meta name="description" content="עברית בכל החושים — פעילות אינטראקטיבית ליום העברית תשפ״ז: חמישה שערי חושים, מילים וביטויים מנוקדים, שאלות לשיחה וחידון קצר.">
 <meta name="theme-color" content="#f7f1e3">
@@ -54,7 +55,7 @@ a{color:inherit}
   .hero-words .w2{top:60%;left:5%}
   .hero-words .w3{top:76%;right:9%}
   .hero-words .w4{top:22%;left:7%}
-  .hero-words .w5{bottom:8%;left:38%}
+  .hero-words .w5{bottom:6%;left:19%}
 }
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.84rem;letter-spacing:.34em;font-weight:600;color:#a06c08;padding-inline-start:.34em}
 .eyebrow::before,.eyebrow::after{content:"";width:38px;height:1px;background:rgba(160,108,8,.55)}
@@ -67,9 +68,10 @@ a{color:inherit}
 .hero .lede{max-width:640px;margin:26px auto 0;font-size:clamp(1.02rem,2.2vw,1.22rem);line-height:1.75;font-weight:300;color:#40576b}
 .dots{display:flex;justify-content:center;gap:11px;margin:28px 0 30px}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);opacity:.95}
-.cue{display:inline-flex;align-items:center;gap:10px;color:#17324a;text-decoration:none;font-size:.98rem;border-bottom:1px solid rgba(23,50,74,.32);padding-bottom:5px;transition:color .3s,border-color .3s}
-.cue:hover{color:#a06c08;border-color:#b3790a}
-.cue svg{width:15px;height:15px;animation:bounce 2.4s ease-in-out infinite}
+.cue{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:4px;padding:15px 36px;border-radius:999px;background:linear-gradient(180deg,#f1ca6f,#d9a43c);color:#132a3d;text-decoration:none;font-size:clamp(1.08rem,2.4vw,1.32rem);font-weight:700;letter-spacing:.01em;border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 34px -18px rgba(180,128,25,.65),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .25s,box-shadow .25s,background .25s}
+.cue:hover{background:linear-gradient(180deg,#f7d47c,#e2ac44);color:#102131;transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(180,128,25,.75),inset 0 1px 0 rgba(255,255,255,.6)}
+.cue:focus-visible{outline:3px solid #17324a;outline-offset:4px}
+.cue svg{width:20px;height:20px;flex:none;animation:bounce 2.4s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ---------- SECTIONS ---------- */
@@ -300,6 +302,14 @@ a{color:inherit}
 <script>
 (function(){
 'use strict';
+
+function forceTopOnLoad(){
+  window.scrollTo(0,0);
+  setTimeout(function(){ window.scrollTo(0,0); },0);
+}
+if(document.readyState==='complete'){ forceTopOnLoad(); }
+else { window.addEventListener('load', forceTopOnLoad); }
+window.addEventListener('pageshow', function(){ forceTopOnLoad(); });
 
 var SENSES=[
  {id:'sight', n:'א׳', sense:'רְאִיָּה', plain:'ראייה', organ:'הָעַיִן', organPlain:'העין', color:'#b47a10', head:'חוש הראייה',
